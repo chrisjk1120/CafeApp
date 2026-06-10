@@ -4,35 +4,39 @@ public class Customer {
     String customerName="";
     Order order;
     boolean loyalCustomer=false;
-    public Customer()
+    double customerTotal=0.0;
+    public Customer(String name)
     {
 
         order = new Order();
+        if(name=="") {
+            IO.print("Welcome! What is your name?");
+            this.customerName = IO.readln();
+            IO.println("Hi " + this.customerName + "!");
+        } else {
+            this.customerName = name;
+        }
+            boolean doLoop=true;
+            while(doLoop){
+                IO.println("Do you have a membership (yes/no)");
 
-        IO.print("Welcome! What is your name?");
-        this.customerName=IO.readln();
-        IO.println("Hi " + this.customerName +"!");
-        boolean doLoop=true;
-        while(doLoop){
-            IO.println("Do you have a membership (yes/no)");
+                String input=IO.readln();
+                switch(input.toLowerCase()){
+                    case "yes":
+                        loyalCustomer=true;
+                        doLoop=false;
+                        break;
+                        case "no":
+                        loyalCustomer=false;
+                        doLoop=false;
+                        break;
+                    default:
+                        IO.println("Choose yes or no");
 
-            String input=IO.readln();
-            switch(input.toLowerCase()){
-                case "yes":
-                    loyalCustomer=true;
-                    doLoop=false;
-                    break;
-                case "no":
-                    loyalCustomer=false;
-                    doLoop=false;
-                    break;
-                default:
-                    IO.println("Choose yes or no");
-
+                }
             }
 
 
-        }
 
                 IO.println(" Here is our menu:");
         order.takeOrder();
@@ -66,11 +70,13 @@ public class Customer {
             discount = subTotal * 0.1;
         }
         vat = (subTotal - discount)*0.12;
+        customerTotal = (subTotal - discount + vat);
+
         IO.println("Discount:\t\t-" + discount);
         IO.println("VAT:" + vat);
         IO.println("------------------------------");
 
-        IO.println("TOTAL:\t\t\t\t\t" + (subTotal - discount + vat));
+        IO.println("TOTAL:\t\t\t\t\t" + customerTotal);
         IO.println("------------------------------");
         IO.println("==============================");
         IO.println("Thank you, " + customerName);

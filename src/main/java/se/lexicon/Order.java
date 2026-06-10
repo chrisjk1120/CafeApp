@@ -3,7 +3,7 @@ import java.util.List;
 import java.util.ArrayList;
 public class Order {
     List<Product> orders = new ArrayList<>();
-
+    double orderTotal=0.0;
     public Order()
     {
 
@@ -40,6 +40,7 @@ public class Order {
                     IO.print("How many of \""+currentProduct.itemName+"\" do you want? ");
                     currentProduct.itemAmount = Integer.parseInt(IO.readln(""));
                     orders.add(currentProduct);
+                    orderTotal+=(currentProduct.itemAmount*currentProduct.itemPrice);
                 products.printMenu();
             }
         }

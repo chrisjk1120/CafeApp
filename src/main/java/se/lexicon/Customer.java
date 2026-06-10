@@ -1,14 +1,21 @@
 package se.lexicon;
 
 public class Customer {
-    String customerName='';
+    String customerName="";
     //Order='';
-    public void Customer()
+    public Customer()
     {
 
+        Products products = new Products();
         IO.print("Welcome! What is your name?");
         this.customerName=IO.readln();
-        IO.print("Hi " + this.customerName + "! Here is our menu:");
+        IO.println("Hi " + this.customerName + "! Here is our menu:");
+        // Why is this menu not printing?
+        IO.println("====================");
+        IO.println("\t\tLexicon Cafe");
+        IO.println("====================");
+
+        products.printMenu();
 
 
 

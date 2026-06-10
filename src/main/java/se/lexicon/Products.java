@@ -6,8 +6,14 @@ import java.util.List;
 public class Products
 {
     List<Product> products = new ArrayList<>();
+    public Products(){
+        IO.println("Inside products init");
+        populateProducts(); // Create the menu
+    }
+
     public void populateProducts()
     {
+        IO.print("inside populate menu");
         addProduct("Espresso",25.00);
         addProduct("Cappuccino",35.00);
         addProduct("Latte",40);
@@ -20,13 +26,14 @@ public class Products
         Product product = new Product();
         product.itemName=itemName;
         product.itemPrice=itemPrice;
-        products.add(product);
+        this.products.add(product);
+
     }
 
-    private void printMenu() {
+    public void printMenu() {
         int counter=1;
         for(Product product : this.products){
-            IO.print(counter+") " + product.itemName + "\t\t"+product.itemPrice +"SEK");
+            IO.println(counter+") " + product.itemName + "\t\t"+product.itemPrice +"SEK");
         }
     }
 }

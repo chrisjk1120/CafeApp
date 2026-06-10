@@ -5,13 +5,13 @@ import java.util.List;
 
 public class Products
 {
-    List<Product> products = new ArrayList<>();
+    static List<Product> products = new ArrayList<>();
     public Products(){
         IO.println("Inside products init");
         populateProducts(); // Create the menu
     }
 
-    public void populateProducts()
+    private void populateProducts()
     {
         IO.print("inside populate menu");
         addProduct("Espresso",25.00);
@@ -31,9 +31,13 @@ public class Products
     }
 
     public void printMenu() {
-        int counter=1;
+        int counter=0;
+        IO.println("====================");
+        IO.println("\t\tLexicon Cafe");
+        IO.println("====================");
         for(Product product : this.products){
-            IO.println(counter+") " + product.itemName + "\t\t"+product.itemPrice +"SEK");
+            IO.println(counter+") " + product.itemName + "\t\t\t\t"+product.itemPrice +"SEK");
+            counter++;
         }
     }
 }

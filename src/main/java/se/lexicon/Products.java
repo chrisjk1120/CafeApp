@@ -13,7 +13,7 @@ public class Products
 
     private void populateProducts()
     {
-        IO.print("inside populate menu");
+        products.clear(); // For some reason the products keeps getting populated.
         addProduct("Espresso",25.00);
         addProduct("Cappuccino",35.00);
         addProduct("Latte",40);
@@ -26,7 +26,7 @@ public class Products
         Product product = new Product();
         product.itemName=itemName;
         product.itemPrice=itemPrice;
-        this.products.add(product);
+        products.add(product);
 
     }
 

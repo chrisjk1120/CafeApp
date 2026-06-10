@@ -44,7 +44,7 @@ public class Order {
                 products.printMenu();
             }
         }
-
+        products=null;
     }
 
 }

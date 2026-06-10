@@ -1,6 +1,7 @@
 package se.lexicon;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Scanner;
 public class Order {
     List<Product> orders = new ArrayList<>();
     double orderTotal=0.0;
@@ -23,7 +24,8 @@ public class Order {
         {
             int selection=0;
             IO.println("Please make a selection. Enter 999 show receipt");
-            selection = Integer.parseInt(IO.readln());
+            Scanner input = new Selection();
+            selection=input.nextInt();
             /* Rules
                 1) Check if the product exists
                 2) Check if 999 is entered to show receipt.
